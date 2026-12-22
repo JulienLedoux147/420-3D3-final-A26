@@ -69,7 +69,7 @@ class ComposantVente(ABC):
 class CompositeVente(ComposantVente):
 
     def __init__(self):
-        self._enfants = []
+        self._enfants: list[ComposantVente] = []
 
     def ventes_totales(self) -> float:
         return sum(e.ventes_totales() for e in self._enfants)
