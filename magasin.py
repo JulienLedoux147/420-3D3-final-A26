@@ -57,6 +57,9 @@ class CompositeVente(ComposantVente):
     def nombre_transactions(self) -> int:
         return sum(e.nombre_transactions() for e in self._enfants)
 
+    def ajouter(self, enfant) -> None:
+        self._enfants.append(enfant)
+
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent
         print(f"{prefix}🏬 Succursale : {self._nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
@@ -107,9 +110,6 @@ class Succursale(CompositeVente):
     def nom(self) -> str:
         return self._nom
 
-    def ajouter_employe(self, employe: Employe) -> None:
-        self._enfants.append(employe)
-
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent
         print(f"{prefix}🏬 Succursale : {self._nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
@@ -130,9 +130,6 @@ class Region(CompositeVente):
     def nom(self) -> str:
         return self._nom
 
-    def ajouter_succursale(self, succursale: Succursale) -> None:
-        self._enfants.append(succursale)
-
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent
         print(f"{prefix}🗺️ Région : {self._nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
@@ -152,9 +149,6 @@ class Compagnie(CompositeVente):
     @property
     def nom(self) -> str:
         return self._nom
-
-    def ajouter_region(self, region: Region) -> None:
-        self._enfants.append(region)
 
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent
@@ -182,19 +176,19 @@ if __name__ == "__main__":
 
     # Succursales
     montreal = Succursale("Montréal-Centre")
-    montreal.ajouter_employe(alice)
-    montreal.ajouter_employe(bob)
+    montreal.ajouter(alice)
+    montreal.ajouter(bob)
 
     laval = Succursale("Laval")
-    laval.ajouter_employe(carol)
+    laval.ajouter(carol)
 
     # Région et compagnie
     quebec = Region("Québec")
-    quebec.ajouter_succursale(montreal)
-    quebec.ajouter_succursale(laval)
+    quebec.ajouter(montreal)
+    quebec.ajouter(laval)
 
     gamezone = Compagnie("GameZone Inc.")
-    gamezone.ajouter_region(quebec)
+    gamezone.ajouter(quebec)
 
     # Affichage
     gamezone.afficher()

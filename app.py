@@ -41,30 +41,30 @@ enregistrer_vente("Félix",  15.00, "Cartes à collectionner")
 # et ajouter_region(...) par ajouter(...)
 
 montreal = Succursale("Montréal-Centre")
-montreal.ajouter_employe(Employe("Alice"))
-montreal.ajouter_employe(Employe("Bob"))
+montreal.ajouter(Employe("Alice"))
+montreal.ajouter(Employe("Bob"))
 
 laval = Succursale("Laval")
-laval.ajouter_employe(Employe("Carol"))
+laval.ajouter(Employe("Carol"))
 
 quebec_ville = Succursale("Québec-Ville")
-quebec_ville.ajouter_employe(Employe("David"))
+quebec_ville.ajouter(Employe("David"))
 
 ottawa = Succursale("Ottawa")
-ottawa.ajouter_employe(Employe("Emma"))
-ottawa.ajouter_employe(Employe("Félix"))
+ottawa.ajouter(Employe("Emma"))
+ottawa.ajouter(Employe("Félix"))
 
 region_quebec = Region("Québec")
-region_quebec.ajouter_succursale(montreal)
-region_quebec.ajouter_succursale(laval)
-region_quebec.ajouter_succursale(quebec_ville)
+region_quebec.ajouter(montreal)
+region_quebec.ajouter(laval)
+region_quebec.ajouter(quebec_ville)
 
 region_ontario = Region("Ontario")
-region_ontario.ajouter_succursale(ottawa)
+region_ontario.ajouter(ottawa)
 
 compagnie = Compagnie("GameZone Inc.")
-compagnie.ajouter_region(region_quebec)
-compagnie.ajouter_region(region_ontario)
+compagnie.ajouter(region_quebec)
+compagnie.ajouter(region_ontario)
 
 
 # ── Helpers ────────────────────────────────────────────────
