@@ -10,10 +10,8 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from flask import Flask, render_template
-# TODO (Partie B) : remplacer enregistrer_vente, total_par_categorie et
-# historique par RegistreVentes (importé depuis magasin)
-from magasin import (Employe, Succursale, Region, Compagnie,
-                     enregistrer_vente, total_par_categorie, historique)
+from magasin import registre
+from magasin import (Employe, Succursale, Region, Compagnie,)
 
 app = Flask(__name__)
 
@@ -22,18 +20,18 @@ app = Flask(__name__)
 # TODO (Partie B) : remplacer chaque appel à enregistrer_vente(...)
 # par RegistreVentes().enregistrer(...)
 
-enregistrer_vente("Alice",  59.99, "Jeux vidéo")
-enregistrer_vente("Alice",  24.50, "Cartes à collectionner")
-enregistrer_vente("Alice", 119.00, "Jeux vidéo")
-enregistrer_vente("Bob",    89.99, "Jeux vidéo")
-enregistrer_vente("Bob",    34.25, "Jeux de société")
-enregistrer_vente("Carol",  44.00, "Jeux de société")
-enregistrer_vente("Carol",  12.75, "Cartes à collectionner")
-enregistrer_vente("David",  79.99, "Jeux vidéo")
-enregistrer_vente("David",  19.99, "Cartes à collectionner")
-enregistrer_vente("Emma",   64.50, "Jeux de société")
-enregistrer_vente("Emma",   29.99, "Jeux vidéo")
-enregistrer_vente("Félix",  15.00, "Cartes à collectionner")
+registre.enregistrer("Alice",  59.99, "Jeux vidéo")
+registre.enregistrer("Alice",  24.50, "Cartes à collectionner")
+registre.enregistrer("Alice", 119.00, "Jeux vidéo")
+registre.enregistrer("Bob",    89.99, "Jeux vidéo")
+registre.enregistrer("Bob",    34.25, "Jeux de société")
+registre.enregistrer("Carol",  44.00, "Jeux de société")
+registre.enregistrer("Carol",  12.75, "Cartes à collectionner")
+registre.enregistrer("David",  79.99, "Jeux vidéo")
+registre.enregistrer("David",  19.99, "Cartes à collectionner")
+registre.enregistrer("Emma",   64.50, "Jeux de société")
+registre.enregistrer("Emma",   29.99, "Jeux vidéo")
+registre.enregistrer("Félix",  15.00, "Cartes à collectionner")
 
 
 # ── Données : hiérarchie ───────────────────────────────────
@@ -100,7 +98,7 @@ def index():
     # et RegistreVentes().historique()
     categories = [
         {"nom": nom, "total": _argent(total)}
-        for nom, total in sorted(total_par_categorie().items())
+        for nom, total in sorted(registre.total_par_categorie().items())
     ]
     return render_template(
         "index.html",
@@ -108,7 +106,7 @@ def index():
         total=_argent(compagnie.ventes_totales()),
         nb_transactions=compagnie.nombre_transactions(),
         categories=categories,
-        nb_historique=len(historique()),
+        nb_historique=len(registre.historique()),
     )
 
 
